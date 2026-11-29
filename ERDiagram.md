@@ -4,13 +4,15 @@
 
 ```mermaid
 erDiagram
-    Guests ||--o{ Reservations : makes
-    RoomTypes ||--o{ Rooms : categorizes
-    Rooms ||--o{ Reservations : assigned_to
-    Reservations ||--o{ Payments : receives
+    direction TB
+
+    Guests ||--o{ Reservations : "makes"
+    RoomTypes ||--o{ Rooms : "categorizes"
+    Rooms ||--o{ Reservations : "assigned to"
+    Reservations ||--o{ Payments : "receives"
 
     Guests {
-        int GuestID PK "AUTO_INCREMENT, NOT NULL"
+        int GuestID PK "AUTO_INCREMENT"
         varchar FirstName "NOT NULL"
         varchar LastName "NOT NULL"
         varchar Email UK "NOT NULL"
@@ -18,30 +20,30 @@ erDiagram
     }
 
     RoomTypes {
-        int RoomTypeID PK "AUTO_INCREMENT, NOT NULL"
+        int RoomTypeID PK "AUTO_INCREMENT"
         varchar TypeName UK "NOT NULL"
         varchar Description "NULL allowed"
         decimal PricePerNight "NOT NULL"
     }
 
     Rooms {
-        int RoomID PK "AUTO_INCREMENT, NOT NULL"
+        int RoomID PK "AUTO_INCREMENT"
         varchar RoomNumber UK "NOT NULL"
         int RoomTypeID FK "NOT NULL"
-        varchar RoomStatus "NOT NULL, DEFAULT Available"
+        varchar RoomStatus "DEFAULT Available"
     }
 
     Reservations {
-        int ReservationID PK "AUTO_INCREMENT, NOT NULL"
+        int ReservationID PK "AUTO_INCREMENT"
         int GuestID FK "NOT NULL"
         int RoomID FK "NOT NULL"
         date CheckInDate "NOT NULL"
         date CheckOutDate "NOT NULL"
-        varchar ReservationStatus "NOT NULL, DEFAULT Pending"
+        varchar ReservationStatus "DEFAULT Pending"
     }
 
     Payments {
-        int PaymentID PK "AUTO_INCREMENT, NOT NULL"
+        int PaymentID PK "AUTO_INCREMENT"
         int ReservationID FK "NOT NULL"
         date PaymentDate "NOT NULL"
         decimal Amount "NOT NULL"
